@@ -9,9 +9,16 @@ function resolveApiBase() {
     return String(override).replace(/\/$/, "");
   }
 
-  const isLocalhost = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
-  if (isLocalhost) {
-    return "http://localhost:4000/api";
+  const hostname = window.location.hostname || "127.0.0.1";
+  const port = window.location.port;
+  const isLoopback = ["localhost", "127.0.0.1", "::1"].includes(hostname);
+  const isPrivateIp =
+    hostname.startsWith("10.") ||
+    hostname.startsWith("192.168.") ||
+    /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(hostname);
+
+  if (port === "5500" || port === "3000" || port === "5173" || (port !== "4000" && (isLoopback || isPrivateIp))) {
+    return `http://${hostname}:4000/api`;
   }
 
   return `${window.location.origin}/api`;

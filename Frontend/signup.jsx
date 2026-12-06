@@ -6,7 +6,7 @@ function getThemeState() {
 
 function SignupPage() {
   const { isDark } = getThemeState();
-  const [requireEmailOtp, setRequireEmailOtp] = useState(true);
+  const [requireEmailOtp, setRequireEmailOtp] = useState(false);
 
   useEffect(() => {
     if (window.campusAPI && typeof window.campusAPI.getConfig === "function") {
