@@ -65,11 +65,11 @@ function createGeminiModel(modelName, eventsListText = "") {
 }
 
 function getPrimaryModel(eventsListText = "") {
-  return createGeminiModel("gemini-3.5-flash", eventsListText);
+  return createGeminiModel("gemini-4-hydrogen", eventsListText);
 }
 
 function getFallbackModel(eventsListText = "") {
-  return createGeminiModel("gemini-2.5-flash", eventsListText);
+  return createGeminiModel("gemini-4-carbon", eventsListText);
 }
 
 function normalizeHistory(history) {
